@@ -10,14 +10,23 @@ namespace RazorPizzeria.Pages
         public List<PizzaOrder> PizzaOrders = new List<PizzaOrder>();
 
         private readonly ApplicationDbContext _context;
-        public OrdersModel(ApplicationDbContext context)
+        private readonly IWebHostEnvironment _environment;
+        public OrdersModel(ApplicationDbContext context, IWebHostEnvironment environment)
         {
             _context = context;
+            _environment = environment;
         }
 
-        public void OnGet()
+        public IActionResult OnGet()
         {
+            // The demo has no accounts, so everyone's orders are shown only while developing
+            if (!_environment.IsDevelopment())
+            {
+                return NotFound();
+            }
+
             PizzaOrders = _context.PizzaOrders.ToList();
+            return Page();
 
         }
     }

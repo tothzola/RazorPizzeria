@@ -15,7 +15,7 @@ namespace RazorPizzeria.Pages.Forms
 
         public IActionResult OnPost()
         {
-            PizzaPrice = Pizza.BasePrice;
+            PizzaPrice = new PizzasModel().BasePrice; // never the price the browser sends
 
             if (Pizza.TomatoSauce) { PizzaPrice += 1; }
 			if (Pizza.Cheese) { PizzaPrice += 1; }
@@ -26,7 +26,9 @@ namespace RazorPizzeria.Pages.Forms
 			if (Pizza.Ham) { PizzaPrice += 1; }
 			if (Pizza.Beef) { PizzaPrice += 1; }
 
-            return RedirectToPage("/Checkout/Checkout", new {Pizza.PizzaName, PizzaPrice});
+            // TempData is encrypted by the server, so the price cannot be changed on the way to the checkout
+            TempData["CustomPizzaPrice"] = PizzaPrice.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            return RedirectToPage("/Checkout/Checkout", new {Pizza.PizzaName});
 		}
     }
 }
