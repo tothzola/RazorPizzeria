@@ -6,7 +6,7 @@ namespace RazorPizzeria.Pages
 {
     public class PizzaModel : PageModel
     {
-        public List<PizzasModel> fakePizzaDB = new List<PizzasModel>() 
+        public static readonly List<PizzasModel> Menu = new List<PizzasModel>() 
         {
             new PizzasModel()
             {
@@ -105,6 +105,8 @@ namespace RazorPizzeria.Pages
 				FinalPrice=12
 			}
 		};
+
+        public List<PizzasModel> fakePizzaDB => Menu;
 
         public void OnGet()
         {
